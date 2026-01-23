@@ -5,7 +5,6 @@ import com.exercise.kruskal_algorithm.model.Graph;
 import com.exercise.kruskal_algorithm.model.Vertex;
 
 import java.util.*;
-import java.util.stream.Collectors;
 
 public class KruskalServiceImpl implements KruskalService {
 
@@ -13,22 +12,10 @@ public class KruskalServiceImpl implements KruskalService {
     public Graph calculateMST(Graph graph) {
         Graph minimumSpanningTree = new Graph();
         List<Vertex> vertices = graph.getAdjacencyList().keySet().stream().toList();
-        List<Edge> allEdges = new ArrayList<>(graph.getAdjacencyList().values().stream()
-            .flatMap(Set::stream)
-            .collect(Collectors.toMap(
-                    e -> {
-                        String a = e.getFrom().getId();
-                        String b = e.getTo().getId();
-                        return a.compareTo(b) < 0
-                                ? a + "-" + b + "-" + e.getWeight()
-                                : b + "-" + a + "-" + e.getWeight();
-                    },
-                    e -> e,
-                    (e1, e2) -> e1
-            ))
-            .values().stream()
-            .sorted(Comparator.comparing(Edge::getWeight))
-            .toList());
+        List<Edge> allEdges = new ArrayList<>(graph.getAdjacencyList().keySet().stream()
+                .flatMap(v -> graph.getEdgeForVertex(v).stream())
+                .sorted(Comparator.comparingInt(Edge::getWeight))
+                .toList());
         Map<Vertex, Integer> groupsMap = new HashMap<>();
         for (int i = 0; i < vertices.size(); i++) {
             groupsMap.put(vertices.get(i), i);

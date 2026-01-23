@@ -3,5 +3,5 @@ spring:
     name: kruskal-algorithm
 
 kruskal:
-  #implementation: UNINON_FIND
-  implementation: SIMPLE
+  implementation: UNION_FIND
+  #implementation: SIMPLE
