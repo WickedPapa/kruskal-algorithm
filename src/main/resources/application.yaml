@@ -1,3 +1,7 @@
 spring:
   application:
     name: kruskal-algorithm
+
+kruskal:
+  #implementation: UNINON_FIND
+  implementation: SIMPLE

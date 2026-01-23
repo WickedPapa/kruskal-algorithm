@@ -1,5 +1,7 @@
 package com.exercise.kruskal_algorithm;
 
+import com.exercise.kruskal_algorithm.helper.KruskalHelper;
+import com.exercise.kruskal_algorithm.service.KruskalService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.boot.SpringApplication;
@@ -10,7 +12,7 @@ import org.springframework.context.annotation.Bean;
 @RequiredArgsConstructor
 public class KruskalAlgorithmApplication {
 
-	private final PrimService primService;
+	private final KruskalService kruskalService;
 
 	public static void main(String[] args) {
 		SpringApplication.run(KruskalAlgorithmApplication.class, args);
@@ -18,6 +20,6 @@ public class KruskalAlgorithmApplication {
 
 	@Bean
 	public ApplicationRunner startupRunner() {
-		return args -> primService.printInfoCalculateMST(PrimHelper.generateGraph(), PrimHelper.generateGraph().getAdjacencyList().keySet().iterator().next());
+		return args -> kruskalService.printInfoCalculateMST(KruskalHelper.generateGraph());
 	}
 }
